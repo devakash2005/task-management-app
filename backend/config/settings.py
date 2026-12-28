@@ -3,6 +3,7 @@
 Django settings for config project.
 """
 import os
+import dj_database_url
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -14,9 +15,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Security settings
 # Replace this with a newly generated secret key.
 SECRET_KEY = os.getenv('SECRET_KEY')
-DEBUG = True
+DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    '.onrender.com',
+]
 
 
 # Application definition
@@ -74,7 +79,10 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database - PostgreSQL
 
 DATABASES = {
-    'default': {
+    'default': dj_database_url.config(
+        default=os.getenv('postgresql://task_management_db_6e3z_user:kL4gNOIVhUKzjjk46uUKHZQA55tFGKYO@dpg-dcp0uh56e07s73ccpq4g-a/task_management_db_6e3z'),
+        conn_max_age=600
+    ) if os.getenv('postgresql://task_management_db_6e3z_user:kL4gNOIVhUKzjjk46uUKHZQA55tFGKYO@dpg-dcp0uh56e07s73ccpq4g-a/task_management_db_6e3z') else {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': os.getenv('task_management_db'),
         'USER': os.getenv('postgres'),
