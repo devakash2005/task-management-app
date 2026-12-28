@@ -80,9 +80,9 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 DATABASES = {
     'default': dj_database_url.config(
-        default=os.getenv('postgresql://task_management_db_6e3z_user:kL4gNOIVhUKzjjk46uUKHZQA55tFGKYO@dpg-dcp0uh56e07s73ccpq4g-a/task_management_db_6e3z'),
+        default=os.getenv('DATABASE_URL'),
         conn_max_age=600
-    ) if os.getenv('postgresql://task_management_db_6e3z_user:kL4gNOIVhUKzjjk46uUKHZQA55tFGKYO@dpg-dcp0uh56e07s73ccpq4g-a/task_management_db_6e3z') else {
+    ) if os.getenv('DATABASE_URL') else {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': os.getenv('task_management_db'),
         'USER': os.getenv('postgres'),
