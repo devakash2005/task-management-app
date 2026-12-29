@@ -122,11 +122,10 @@ REST_FRAMEWORK = {
     ],
 }
 
-# CORS Configuration
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:5173',
+    'https://task-management-app-eta-ten.vercel.app',
 ]
-
 # Internationalization
 
 LANGUAGE_CODE = 'en-us'
